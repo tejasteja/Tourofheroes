@@ -1,0 +1,92 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Tejas"
+    },
+    {
+      "id": "2",
+      "name": "Rahul"
+    },
+    {
+      "name": "",
+      "dateOfBirth": "",
+      "designation": "",
+      "contactNumber": "",
+      "id": "nkQAUXQve78"
+    },
+    {
+      "name": "",
+      "dateOfBirth": "",
+      "designation": "",
+      "contactNumber": "",
+      "id": "sE84xq5xc5I"
+    },
+    {
+      "name": "tejas",
+      "dateOfBirth": "2026-04-11",
+      "designation": "developer",
+      "contactNumber": "9632555925",
+      "id": "yZGWCaVpOC8"
+    },
+    {
+      "name": "tejas",
+      "dateOfBirth": "2026-04-03",
+      "designation": "developer",
+      "contactNumber": "9632555925",
+      "id": "LKpfdESC8Uo"
+    },
+    {
+      "name": "tejas",
+      "dateOfBirth": "2026-04-08",
+      "designation": "devl",
+      "contactNumber": "7975827117",
+      "id": "BDQJDVzAEvg"
+    },
+    {
+      "id": "S1NtrLiBVqM",
+      "name": "tejasv",
+      "dateOfBirth": "2026-04-02",
+      "designation": "soft ware developer ",
+      "contactNumber": "7975827117"
+    },
+    {
+      "id": "YGrp2qgF-kc",
+      "name": "tejas",
+      "dateOfBirth": "2026-04-08",
+      "designation": "",
+      "contactNumber": ""
+    },
+    {
+      "id": "ZgS9FALT914",
+      "name": "tejas",
+      "dateOfBirth": "2026-04-16",
+      "designation": "developer",
+      "contactNumber": ""
+    },
+    {
+      "id": "mYnBoQTyvoQ",
+      "name": "tejas",
+      "dateOfBirth": "2026-03-31",
+      "designation": "",
+      "contactNumber": ""
+    },
+    {
+      "heroId": "tej2026",
+      "name": "tejas",
+      "dateOfBirth": "2026-04-08",
+      "designation": "",
+      "contactNumber": "",
+      "id": "1MKgduEuSZY"
+    },
+    {
+      "heroId": "NaN",
+      "name": "",
+      "dateOfBirth": "",
+      "designation": "",
+      "contactNumber": "",
+      "id": "GMWdYR-WBvI"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

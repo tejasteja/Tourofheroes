@@ -1,0 +1,26 @@
+<backdrop />
+
+<div class="add-heroes">
+    <div class="add-heroes-inner">
+        <form action="" class="add-heroes-form" [formGroup]="addHeroes" (ngSubmit)="addHero()" >
+            <div class="form-group name">
+                <label for="name">Name</label>
+                <input type="text" name="name" id="" formControlName="name">
+            </div>
+            <div class="form-group date">
+                <label for="">Date Of Birth</label>
+                <input type="date" name="" id="" formControlName="dateOfBirth">
+            </div>
+            <div class="form-group designation">
+                <label for="">Designaion</label>
+                <input type="text" name="" id="" formControlName="designation">
+
+            </div>
+            <div class="form-group contact-info">
+                <label for="">Contact Number</label>
+                <input type="tel" name="" id="" formControlName="contactNumber">
+            </div>
+            <input type="submit" value="Add Hero">
+        </form>
+    </div>
+</div>

@@ -1,0 +1,7 @@
+<p>dashboard works!</p>
+<button (click)="addHero.set(true)">Add Hero</button>
+
+
+@if (addHero()) {
+<add-heros (hideDialog)="hideDialog($event)" />
+}
