@@ -132,7 +132,7 @@
     </p>
 </form> -->
 
-<form >
+<form>
     <div class="names">
         <input type="text" placeholder="first-name">
         <input type="text" placeholder="middle-name">
@@ -140,9 +140,9 @@
     </div>
 </form>
 
-<form action="">
-    <form-input-type
-        [inputType]="'tel'"
-        placeHolderText="Please Enter the Contact Number"
-    />
+<form action="" [formGroup]="finalFormGroup" (ngSubmit)="getData()">
+    <form-input-type inputType="tel" formControlName="contactnumber" placeHolderText="Please Enter the Contact Number"
+        labelText="contact number" inputId="contact-number" />
+
+    <button type="submit">Submit</button>
 </form>

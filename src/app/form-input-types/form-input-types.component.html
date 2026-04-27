@@ -1,25 +1,34 @@
-<p>form-input-types works!</p>
 
-<label [for]="inputId()"> {{labelText()}} </label>
+<div class="input-container">
 
-@switch (inputType()) {
-    @case ('tel') {
-    <input 
-        type="tel" 
-        [placeholder]="placeHolderText()" 
-        [id]="inputId()">
+    <label [for]="inputId()" class="label"> {{labelText()}} </label>
+    
+    @switch (inputType()) {
+            @case ('tel') {
+                <input type="tel" class="input-box" [placeholder]="placeHolderText()" [id]="inputId()">
+            }
+            @case ('password') {
+                <input type="password" class="input-box" [name]="inputId()" [placeholder]="placeHolderText()" [id]="inputId()">
+            }
+            @case ('email') {
+                <input type="email" class="input-box" [name]="inputId()" [placeholder]="placeHolderText()" [id]="inputId()">
+            }
+            @case ('number') {
+                <input type="number" class="input-box" [name]="inputId()" [id]="inputId()">
+            }
+            @case ('checkbox') {
+                <input type="checkbox" class="input-box" [name]="inputId()" [id]="inputId()">
+            }
+            @case ('radio') {
+                <input type="radio" class="input-box" [name]="inputId()" [id]="inputId()">
+            }
+            @case ('range') {
+                <input type="range" class="input-box" [name]="inputId()" [id]="inputId()">
+            }
+    
+    
+            @default {
+            <input type="text" [placeholder]="placeHolderText()" class="input-box" [id]="inputId()">
+            }
     }
-    @case ('password') {
-        <input type="password" [name]="inputId()" [placeholder]="placeHolderText()" [id]="inputId()">
-    }
-    @case ('email') {
-        <input type="email" [name]="inputId()"  [placeholder]="placeHolderText()" [id]="inputId()">
-    }
-    @case ('number') {
-        <input type="number" [name]="inputId()" [id]="inputId()">
-    }
-
-    @default {
-    <input type="text" [placeholder]="placeHolderText()" [id]="inputId()">
-    }
-}
+</div>

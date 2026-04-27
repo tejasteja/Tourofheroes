@@ -91,7 +91,15 @@ export class AppComponent {
   finalFormGroup = new FormGroup({
     name: new FormGroup({
       firstName : new FormControl('',{validators:[Validators.required]}),
-    })
+    }),
+    contactnumber : new FormGroup('',{validators :[Validators.required]})
+
   })
+
+  getData(){
+    console.log(this.finalFormGroup.value.contactnumber);
+    
+  }
+
 
 }
