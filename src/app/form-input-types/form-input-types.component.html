@@ -1,0 +1,25 @@
+<p>form-input-types works!</p>
+
+<label [for]="inputId()"> {{labelText()}} </label>
+
+@switch (inputType()) {
+    @case ('tel') {
+    <input 
+        type="tel" 
+        [placeholder]="placeHolderText()" 
+        [id]="inputId()">
+    }
+    @case ('password') {
+        <input type="password" [name]="inputId()" [placeholder]="placeHolderText()" [id]="inputId()">
+    }
+    @case ('email') {
+        <input type="email" [name]="inputId()"  [placeholder]="placeHolderText()" [id]="inputId()">
+    }
+    @case ('number') {
+        <input type="number" [name]="inputId()" [id]="inputId()">
+    }
+
+    @default {
+    <input type="text" [placeholder]="placeHolderText()" [id]="inputId()">
+    }
+}

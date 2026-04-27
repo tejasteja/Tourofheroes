@@ -16,6 +16,7 @@ export class AddHerosComponent extends basePage {
   fb = inject(FormBuilder)
   hideDialog = output<boolean>()
 
+
   /**
    *
    */
@@ -26,14 +27,16 @@ export class AddHerosComponent extends basePage {
       dateOfBirth: ['', [Validators.required]],
       designation: ['', [Validators.required, Validators.minLength(5)]],
       contactNumber: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
-
     })
 
   }
 
   addHero() {
+    console.log(this.addHeroes);
+
     if (this.addHeroes.invalid) {
       alert('please check the required field')
+
       return
     }
     this.loaderService.showLoader()
@@ -57,7 +60,18 @@ export class AddHerosComponent extends basePage {
       this.hideDialog.emit(false)
     }, 3000)
 
+  }
 
+  closeDialog() {
+    this.hideDialog.emit(false)
+  }
+
+  isRequired(formControlName: string) {
+    return this.addHeroes.get(formControlName)?.hasValidator(Validators.required) ?? false
+  }
+
+  showRequireerror(formControlName: string) {
+    return this.addHeroes.get(formControlName)
   }
 
 }

@@ -10,16 +10,63 @@
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
     width: 25%;
 
+    &-inner {
+        display: flex;
+        flex-direction: column;
+
+        .closebtn {
+            margin-bottom: 24px;
+            margin-left: auto;
+            padding: 8px;
+            border-radius: 99px;
+            border: 1px solid black;
+            cursor: pointer;
+        }
+    }
+
     .form-group {
         display: flex;
         flex-direction: column;
         gap: 8px;
+        position: relative;
+
+        &-label {
+            &.required {
+                &::after {
+                    content: "*";
+                    color: red;
+                }
+            }
+        }
 
         input {
             padding: 12px;
             border-radius: 6px;
             border: 1px solid black;
             outline: none;
+
+        }
+
+        &-submit {
+            padding: 12px;
+            border: 1px solid black;
+            border-radius: 8px;
+            cursor: pointer;
+            pointer-events: none;
+            opacity: 0.8;
+
+            &.active {
+                opacity: 1;
+                pointer-events: all;
+            }
+        }
+
+        .error {
+            position: absolute;
+            right: 0;
+            font-size: 12px;
+            top: 0;
+            color: red;
         }
     }
 
