@@ -92,12 +92,12 @@ export class AppComponent {
     name: new FormGroup({
       firstName : new FormControl('',{validators:[Validators.required]}),
     }),
-    contactnumber : new FormGroup('',{validators :[Validators.required]})
+    contactnumber : new FormControl('',{validators :[Validators.required]})
 
   })
 
   getData(){
-    console.log(this.finalFormGroup.value.contactnumber);
+    console.log(this.finalFormGroup.value);
     
   }
 

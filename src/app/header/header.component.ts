@@ -16,7 +16,7 @@ export class HeaderComponent implements OnInit {
   ngOnInit(): void {
     console.log(this.studentData.studentData.subscribe({
       next:(x)=>{
-        console.log(x);
+        // console.log(x);
         
       }
     }));

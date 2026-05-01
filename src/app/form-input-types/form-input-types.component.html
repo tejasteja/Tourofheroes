@@ -5,7 +5,7 @@
     
     @switch (inputType()) {
             @case ('tel') {
-                <input type="tel" class="input-box" [placeholder]="placeHolderText()" [id]="inputId()">
+                <input type="tel" class="input-box" [placeholder]="placeHolderText()" [id]="inputId()" (input)="handleInput($event)">
             }
             @case ('password') {
                 <input type="password" class="input-box" [name]="inputId()" [placeholder]="placeHolderText()" [id]="inputId()">
