@@ -1,0 +1,51 @@
+<div class="form-container">
+    <div class="form-container-inner">
+        <h1 class="form-container-heading">Validation Component</h1>
+        <form action="" [formGroup]="defaultForm" (ngSubmit)="getFormValues()" class="form-container-form">
+            <div class="form-container-name form-container-block">
+                <h5 class="orm-container-heading">Please Enter Your Name :</h5>
+                <div class="form-container-field" formGroupName="name">
+                    <form-validation-inputs inputLabel="firstname" formControlName="firstName" inputId="firstname"
+                        placeHolder="First Name" [required]="true" />
+                    <form-validation-inputs inputLabel="secondname" formControlName="middleName" inputId="secondname"
+                        placeHolder="Middle Name" />
+                    <form-validation-inputs inputLabel="lastname" formControlName="lastName" inputId="lastname"
+                        placeHolder="Last Name" [required]="true" />
+                </div>
+            </div>
+
+            <div class="form-container-address form-container-block">
+                <h5 class="orm-container-heading">Please Enter Your Address :</h5>
+                <div class="form-container-field" formGroupName="address">
+                    <form-validation-inputs inputLabel="Door number" formControlName="doornumber" inputId="doornumber"
+                        placeHolder="Door No." [required]="true" />
+                    <form-validation-inputs inputLabel="main" formControlName="main" inputId="main" placeHolder="Main"
+                        [required]="true" />
+                    <form-validation-inputs inputLabel="Cross" formControlName="cross" inputId="cross"
+                        placeHolder="Cross" [required]="true" />
+                    <form-validation-inputs inputLabel="Pin Code" formControlName="pincode" inputId="pincode"
+                        placeHolder="Pin" [required]="true" />
+                    <form-validation-inputs inputLabel="Landmark" formControlName="landmark" inputId="landmark"
+                        placeHolder="Landmark" [required]="true" />
+
+                    <form-validation-inputs inputLabel="Floor number" formControlName="floornumber" inputId="floornumber"
+                        placeHolder="Floor No." [required]="true" />
+                </div>
+
+            </div>
+
+            <div class="form-container-contactnumber form-container-block">
+                <h5 class="orm-container-heading">Please Enter Your Contact Number :</h5>
+                <div class="form-container-field" formControlName="contactnumber">
+                    <form-validation-inputs inputLabel="Contact number" formControlName="contactnumber" inputId="contactnumber"
+                        placeHolder="contactnumber" [required]="true" />
+                </div>
+
+            </div>
+            <div class="form-container-footer">
+                <input type="submit" value="Submit" class="form-container-btn form-container-submit" [class.valid]="defaultForm.valid">
+                <input type="reset" value="Reset" class="form-container-btn form-container-reset" (click)="resetForm()">
+            </div>
+        </form>
+    </div>
+</div>

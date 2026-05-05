@@ -1,0 +1,29 @@
+<div class="form-validation-inputs">
+    <div class="form-validation-inputs-inner">
+        <label [for]="inputId()" [class.required]="required()"> {{inputLabel()}} </label>
+
+        @switch (inputType()) {
+        @case ('tel') {
+        <input type="tel" [name]="inputLabel()" [id]="inputId()" [placeholder]="placeHolder()">
+        }
+
+        @case ('date') {
+        <input type="date" [name]="inputLabel()" [id]="inputId()" [placeholder]="placeHolder()">
+        }
+
+        @case ('email') {
+        <input type="email" [name]="inputLabel()" [id]="inputId()" [placeholder]="placeHolder()">
+        }
+
+        @case ('number') {
+        <input type="number" [name]="inputLabel()" [id]="inputId()" [placeholder]="placeHolder()">
+        }
+
+
+        @default {
+        <input type="text" [name]="inputLabel()" [id]="inputId()" [placeholder]="placeHolder()"
+            (input)="onChange($event)">
+        }
+        }
+    </div>
+</div>

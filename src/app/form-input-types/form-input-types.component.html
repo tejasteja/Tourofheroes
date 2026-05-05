@@ -28,7 +28,7 @@
     
     
             @default {
-            <input type="text" [placeholder]="placeHolderText()" class="input-box" [id]="inputId()">
+            <input type="text" [placeholder]="placeHolderText()" class="input-box" [id]="inputId()" (input)="handleInput($event)">
             }
     }
 </div>
