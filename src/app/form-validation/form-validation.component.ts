@@ -15,9 +15,9 @@ export class FormValidationComponent {
 
   defaultForm = new FormGroup({
     name: new FormGroup({
-      firstName: new FormControl('', [Validators.required]),
-      middleName: new FormControl('', [Validators.required]),
-      lastName: new FormControl('', [Validators.required])
+      firstName: new FormControl('', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)]),
+      middleName: new FormControl('', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)]),
+      lastName: new FormControl('', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)])
     }),
     address: new FormGroup({
       doornumber: new FormControl('', [Validators.required]),
