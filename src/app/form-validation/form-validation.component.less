@@ -4,6 +4,12 @@
     form-validation-inputs {
         width: 100%;
         max-width: ~'calc(33.334% - 8px)';
+
+        &.ng-touched.ng-invalid {
+            input {
+                border: 1px solid red;
+            }
+        }
     }
 
     &-inner {
@@ -65,4 +71,6 @@
             opacity: 1;
         }
     }
+
+
 }
