@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { apiUrl } from './constants';
+import { apiUrl, formaValidation } from './constants';
 import { HttpClient } from '@angular/common/http';
 import { heroDetails } from './hero';
 
@@ -17,6 +17,16 @@ export class StudentDetailsService {
 
   postHeroData(heroDetails: heroDetails) {
     return this.http.post(apiUrl, heroDetails)
+  }
+
+  postFormValidation(validationDetails: any) {
+    console.log(validationDetails);
+    
+    return this.http.post(formaValidation, validationDetails)
+  }
+
+  get formvalidation(){
+    return this.http.get(formaValidation)
   }
 
 }

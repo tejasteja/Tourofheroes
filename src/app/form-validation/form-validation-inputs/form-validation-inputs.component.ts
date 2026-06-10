@@ -49,4 +49,9 @@ export class FormValidationInputsComponent implements ControlValueAccessor {
     this.onchange(value)
     this.ontouched()
   }
+
+  testingBlur(){
+    console.log('testing blur');
+    
+  }
 }

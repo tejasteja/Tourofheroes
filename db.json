@@ -88,5 +88,62 @@
       "id": "GMWdYR-WBvI"
     }
   ],
+  "form-validation": [
+    {
+      "name": {
+        "firstName": "tejas",
+        "middleName": "v",
+        "lastName": "tej"
+      },
+      "address": {
+        "doornumber": "12",
+        "main": "32",
+        "cross": "6",
+        "landmark": "kjhs",
+        "floornumber": "2",
+        "pincode": "560061"
+      },
+      "contactnumber": "8971469539",
+      "id": "8aH6WYW7dpU"
+    }
+  ],
+  "HEROES": [
+    {
+      "id": "12",
+      "name": "Dr. Nicetesting"
+    },
+    {
+      "id": "13",
+      "name": "Bombasto testing"
+    },
+    {
+      "id": "14",
+      "name": "Celeritas"
+    },
+    {
+      "id": "15",
+      "name": "Magneta"
+    },
+    {
+      "id": "16",
+      "name": "RubberMan"
+    },
+    {
+      "id": "17",
+      "name": "Dynama"
+    },
+    {
+      "id": "18",
+      "name": "Dr. IQ"
+    },
+    {
+      "id": "19",
+      "name": "Magma"
+    },
+    {
+      "id": "20",
+      "name": "Tornado"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

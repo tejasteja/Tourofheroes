@@ -1,35 +1,158 @@
 <div class="form-container">
     <div class="form-container-inner">
         <h1 class="form-container-heading">Validation Component</h1>
-        <form action="" [formGroup]="defaultForm" (ngSubmit)="getFormValues()" class="form-container-form">
+        <form action="" [formGroup]="defaultForm" (ngSubmit)="getFormValues()" class="form-container-form" autocomplete="off">
             <div class="form-container-name form-container-block">
                 <h5 class="orm-container-heading">Please Enter Your Name :</h5>
                 <div class="form-container-field" formGroupName="name">
-                    <form-validation-inputs inputLabel="firstname" formControlName="firstName" inputId="firstname"
-                        placeHolder="First Name" [required]="true" />
-                    <form-validation-inputs inputLabel="secondname" formControlName="middleName" inputId="secondname"
-                        placeHolder="Middle Name" />
-                    <form-validation-inputs inputLabel="lastname" formControlName="lastName" inputId="lastname"
-                        placeHolder="Last Name" [required]="true" />
+                    <div class="form-container-field-input">
+                        <form-validation-inputs 
+                            inputLabel="firstname" 
+                            formControlName="firstName" 
+                            inputId="firstname"
+                            placeHolder="First Name" 
+                            [required]="true" />
+                
+                        <app-validation-msgs 
+                            [controls]="defaultForm.controls.name.controls.firstName" 
+                            [errorMsgs]="{
+                                required : 'This field is required',
+                                leadingSpace:'This Should not start with empty Space'}" />
+                    </div>
+                    <div class="form-container-field-input">
+                        <form-validation-inputs 
+                            inputLabel="secondname" 
+                            formControlName="middleName" 
+                            inputId="secondname"
+                            placeHolder="Middle Name" />
+                        <app-validation-msgs 
+                            [controls]="defaultForm.controls.name.controls.middleName"
+                            [errorMsgs]="{
+                                required : 'This field is required',
+                                leadingSpace:'This Should not start with empty Space'
+                            }"/>
+                    </div>
+                   
+                        <div class="form-container-field-input">
+                            <form-validation-inputs 
+                                inputLabel="lastname" 
+                                formControlName="lastName" 
+                                inputId="lastname" 
+                                placeHolder="Last Name"
+                                [required]="true" />
+                            <app-validation-msgs 
+                                [controls]="defaultForm.controls.name.controls.lastName"
+                                [errorMsgs]="{
+                                    required : 'This field is required',
+                                    leadingSpace:'This Should not start with empty Space'
+                                }"
+                                 />
+                        </div>
                 </div>
             </div>
 
             <div class="form-container-address form-container-block">
                 <h5 class="orm-container-heading">Please Enter Your Address :</h5>
                 <div class="form-container-field" formGroupName="address">
-                    <form-validation-inputs inputLabel="Door number" formControlName="doornumber" inputId="doornumber"
-                        placeHolder="Door No." [required]="true" />
-                    <form-validation-inputs inputLabel="main" formControlName="main" inputId="main" placeHolder="Main"
-                        [required]="true" />
-                    <form-validation-inputs inputLabel="Cross" formControlName="cross" inputId="cross"
-                        placeHolder="Cross" [required]="true" />
-                    <form-validation-inputs inputLabel="Pin Code" formControlName="pincode" inputId="pincode"
-                        placeHolder="Pin" [required]="true" />
-                    <form-validation-inputs inputLabel="Landmark" formControlName="landmark" inputId="landmark"
-                        placeHolder="Landmark" [required]="true" />
+                    <div class="form-container-field-input">
+                        <form-validation-inputs 
+                            inputLabel="Door number" 
+                            formControlName="doornumber" 
+                            inputId="doornumber"
+                            placeHolder="Door No." 
+                            [required]="true" />
 
-                    <form-validation-inputs inputLabel="Floor number" formControlName="floornumber" inputId="floornumber"
-                        placeHolder="Floor No." [required]="true" />
+                            <app-validation-msgs 
+                                [controls]="defaultForm.controls.address.controls.doornumber"
+                                [errorMsgs]="{
+                                    required : 'This field is required',
+                                    pattern:'This parameter is not valid',
+                                    leadingSpace:'This Should not start with empty Space'
+                                }"
+                                />
+                    </div>
+                    <div class="form-container-field-input">
+                        <form-validation-inputs 
+                            inputLabel="main" 
+                            formControlName="main" 
+                            inputId="main" 
+                            placeHolder="Main"
+                            [required]="true" />
+
+                            <app-validation-msgs 
+                                [controls]="defaultForm.controls.address.controls.main"
+                                 [errorMsgs]="{
+                                    required : 'This field is required',
+                                    pattern:'This parameter is not valid',
+                                    leadingSpace:'This Should not start with empty Space'
+                                }"
+                                />
+                    </div>
+                    <div class="form-container-field-input">
+                        <form-validation-inputs 
+                            inputLabel="Cross" 
+                            formControlName="cross" 
+                            inputId="cross" 
+                            placeHolder="Cross"
+                            [required]="true" />
+
+                            <app-validation-msgs 
+                                [controls]="defaultForm.controls.address.controls.cross"
+                                 [errorMsgs]="{
+                                    required : 'This field is required',
+                                    pattern:'This parameter is not valid',
+                                    leadingSpace:'Initial Space is not Allowed'
+                                }"
+                                />
+                    </div>
+                    <div class="form-container-field-input">
+                        <form-validation-inputs 
+                            inputLabel="Pin Code" 
+                            formControlName="pincode" 
+                            inputId="pincode"
+                            placeHolder="Pin" 
+                            [required]="true" />
+
+                            <app-validation-msgs 
+                                [controls]="defaultForm.controls.address.controls.pincode"
+                                [errorMsgs]="{
+                                    required : 'This field is required',
+                                    pattern:'This parameter is not valid',
+                                    leadingSpace:'Initial Space is not Allowed'
+                                }"
+                                />
+                    </div>
+                    <div class="form-container-field-input">
+                        <form-validation-inputs 
+                            inputLabel="Landmark" 
+                            formControlName="landmark" 
+                            inputId="landmark"
+                            placeHolder="Landmark" 
+                            [required]="true" />
+                            <app-validation-msgs 
+                            [controls]="defaultForm.controls.address.controls.landmark"
+                            [errorMsgs]="{
+                                required : 'This field is required',
+                                pattern:'This parameter is not valid',
+                                leadingSpace:'Initial Space is not Allowed'
+                            }"
+                            />
+                    </div>
+                    <div class="form-container-field-input">
+                        <form-validation-inputs 
+                            inputLabel="Floor number" 
+                            formControlName="floornumber" 
+                            inputId="floornumber"
+                            placeHolder="Floor No." 
+                            [required]="true" />
+                            <app-validation-msgs 
+                                [controls]="defaultForm.controls.address.controls.floornumber"
+                                [errorMsgs]="{  
+                                    required : 'This field is required',
+                                    pattern:'This parameter is not valid',
+                                    leadingSpace:'Initial Space is not Allowed'}"
+                                />
+                    </div>
                 </div>
 
             </div>
@@ -37,8 +160,24 @@
             <div class="form-container-contactnumber form-container-block">
                 <h5 class="orm-container-heading">Please Enter Your Contact Number :</h5>
                 <div class="form-container-field">
-                    <form-validation-inputs inputLabel="Contact number" formControlName="contactnumber" inputId="contactnumber"
-                        placeHolder="contactnumber" [required]="true" />
+                    <div class="form-container-field-input">
+                        <form-validation-inputs 
+                            inputLabel="Contact number" 
+                            formControlName="contactnumber" 
+                            inputId="contactnumber"
+                            placeHolder="contactnumber" 
+                            [required]="true" />
+                            <app-validation-msgs 
+                                [controls]="defaultForm.controls.contactnumber"
+                                [errorMsgs]="{  
+                                    required : 'This field is required',
+                                    pattern:'This parameter is not valid',
+                                    leadingSpace:'Initial Space is not Allowed',
+                                    firstZero:'Phone NUmber Will not start from 0',
+                                    minlength:'minimum 10 numbers'
+                                }"
+                                />
+                    </div>
                 </div>
 
             </div>
@@ -49,3 +188,4 @@
         </form>
     </div>
 </div>
+

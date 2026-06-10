@@ -19,10 +19,9 @@
         <input type="number" [name]="inputLabel()" [id]="inputId()" [placeholder]="placeHolder()">
         }
 
-
         @default {
-        <input type="text" [name]="inputLabel()" [id]="inputId()" [placeholder]="placeHolder()"
-            (input)="onChange($event)">
+        <input type="text"  [name]="inputLabel()" [id]="inputId()" [placeholder]="placeHolder()"
+            (input)="onChange($event)" (blur)="ontouched()">
         }
         }
     </div>

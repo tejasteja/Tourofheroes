@@ -5,30 +5,44 @@
     
     @switch (inputType()) {
             @case ('tel') {
-                <input type="tel" class="input-box" [placeholder]="placeHolderText()" [id]="inputId()" (input)="handleInput($event)">
+                <input type="tel" class="input-box" [placeholder]="placeHolderText()" [id]="inputId()" (input)="handleInput($event)" (blur)="onTouched()" autocomplete="off" >
             }
             @case ('password') {
-                <input type="password" class="input-box" [name]="inputId()" [placeholder]="placeHolderText()" [id]="inputId()">
+                <input type="password" class="input-box" [name]="inputId()" [placeholder]="placeHolderText()" [id]="inputId()" (blur)="onTouched()" autocomplete="off">
             }
             @case ('email') {
-                <input type="email" class="input-box" [name]="inputId()" [placeholder]="placeHolderText()" [id]="inputId()">
+                <input type="email" class="input-box" [name]="inputId()" [placeholder]="placeHolderText()" [id]="inputId()" autocomplete="off">
             }
             @case ('number') {
-                <input type="number" class="input-box" [name]="inputId()" [id]="inputId()">
+                <input type="number" class="input-box" [name]="inputId()" [id]="inputId()" (blur)="onTouched()" autocomplete="off">
             }
             @case ('checkbox') {
-                <input type="checkbox" class="input-box" [name]="inputId()" [id]="inputId()">
+                <input type="checkbox" class="input-box" [name]="inputId()" [id]="inputId()" autocomplete="off">
             }
             @case ('radio') {
-                <input type="radio" class="input-box" [name]="inputId()" [id]="inputId()">
+                <input type="radio" class="input-box" [name]="inputId()" [id]="inputId()" autocomplete="off">
             }
             @case ('range') {
-                <input type="range" class="input-box" [name]="inputId()" [id]="inputId()">
+                <input type="range" class="input-box" [name]="inputId()" [id]="inputId()" autocomplete="off">
+            }
+
+            @case ('test') {
+                <input type="text" (blur)="testingBlur()" (click)="testingClick()" (focus)="testingFocus()">
             }
     
     
             @default {
-            <input type="text" [placeholder]="placeHolderText()" class="input-box" [id]="inputId()" (input)="handleInput($event)">
+            <input type="text" 
+                [value]="inputValue"  
+                [placeholder]="placeHolderText()" 
+                class="input-box" 
+                [attr.name]="inputId()" 
+                [id]="inputId()" 
+                (input)="handleInput($event)" 
+                (blur)="testingBlur()" 
+                (focus)="testingFocus()" 
+                (click)="testingClick()" 
+                autocomplete="new-password">
             }
     }
 </div>

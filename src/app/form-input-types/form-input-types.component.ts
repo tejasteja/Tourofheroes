@@ -35,7 +35,11 @@ export class FormInputTypesComponent implements ControlValueAccessor {
   }
 
   registerOnTouched(fn: any): void {
-    this.onTouched = fn
+
+    this.onTouched = ()=>{
+      console.log('this function is triggering');
+      fn()
+    }
   }
 
   setDisabledState(isDisabled: boolean): void {
@@ -46,5 +50,20 @@ export class FormInputTypesComponent implements ControlValueAccessor {
     const value = event.target.value;
     this.inputValue = value;
     this.onChange(value)
+  }
+
+  testingBlur(){
+    console.log('testing blur');
+    
+  }
+
+  testingFocus(){
+    console.log('testing focus');
+    
+  }
+
+  testingClick(){
+    console.log('testing Click');
+    
   }
 }

@@ -48,6 +48,18 @@
         display: flex;
         gap: 24px 12px;
         flex-wrap: wrap;
+
+        &-input {
+            position: relative;
+            max-width: calc(33.334% - 8px);
+
+            app-validation-msgs {
+                position: absolute;
+                font-size: 10px;
+                bottom: -12px;
+                color: red;
+            }
+        }
     }
 
     &-name {}
