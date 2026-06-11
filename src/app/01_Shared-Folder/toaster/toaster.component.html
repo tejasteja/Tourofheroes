@@ -1,0 +1,13 @@
+<div class="toaster" [class.active]="toasterService.toaster()"
+    [class.success]="toasterService.toasterMsg()?.toastType === toastTypes.SUCCESS"
+    [class.error]="toasterService.toasterMsg()?.toastType === toastTypes.ERROR"
+    [class.info]="toasterService.toasterMsg()?.toastType === toastTypes.INFO"
+    [class.warning]="toasterService.toasterMsg()?.toastType === toastTypes.WARNING">
+    <div class="toaster__inner">
+        @if (toasterService.toaster()) {
+        <span> {{toasterService.toasterMsg()?.toastType | uppercase}} </span>
+        <span> {{toasterService.toasterMsg()?.msg}} </span>
+        }
+
+    </div>
+</div>

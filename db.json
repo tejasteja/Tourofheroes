@@ -110,15 +110,15 @@
   "HEROES": [
     {
       "id": "12",
-      "name": "Dr. Nicetesting"
+      "name": "Dr. Nice"
     },
     {
       "id": "13",
-      "name": "Bombasto testing"
+      "name": "Bombasto"
     },
     {
       "id": "14",
-      "name": "Celeritas"
+      "name": "Celeri"
     },
     {
       "id": "15",
@@ -143,6 +143,12 @@
     {
       "id": "20",
       "name": "Tornado"
+    },
+      {
+      "id": "12",
+      "name": "Dr. Nice",
+      "role":"",
+      "favourite":""
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

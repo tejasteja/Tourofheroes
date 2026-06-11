@@ -1,0 +1,17 @@
+<div class="backdrop"></div>
+<button class="confirmation-cancel" (click)="confirmDialogService.showConfirmationDialog.set(false)">
+    <span class="material-symbols-outlined">cancel</span>
+</button>
+
+<div class="confirmation-dialog">
+    <div class="confirmation-dialog__inner">
+        <h3 class="confirmation-dialog__header">
+            {{confirmDialogMsg()}}
+        </h3>
+        <div class="confirmation-dialog__footer">
+            <button (click)="confirmDelete()" >Yes</button>
+            <button (click)="confirmDialogService.showConfirmationDialog.set(false)" >No</button>
+        </div>
+
+    </div>
+</div>

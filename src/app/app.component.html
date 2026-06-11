@@ -1,6 +1,10 @@
 <!-- <app-header /> -->
+@if (loaderService.loader()) {
+<loader />
+}
+<toaster />
+
 <router-outlet />
-<app-loader />
 
 <!-- <form #myForm="ngForm" (ngSubmit)="getFormDetails(myForm)">
     <label for="name">User Name</label>

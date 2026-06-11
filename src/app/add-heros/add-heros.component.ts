@@ -39,7 +39,7 @@ export class AddHerosComponent extends basePage {
 
       return
     }
-    this.loaderService.showLoader()
+    // this.loaderService.showLoader()
     const name = this.addHeroes.value.name.slice(0, 3)
     const dob = new Date(this.addHeroes.value.dateOfBirth)
     const year = dob.getFullYear()
@@ -56,7 +56,7 @@ export class AddHerosComponent extends basePage {
     })
     console.log(this.addHeroes.value);
     setTimeout(() => {
-      this.loaderService.hideLoader()
+      // this.loaderService.hideLoader()
       this.hideDialog.emit(false)
     }, 3000)
 

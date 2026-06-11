@@ -1,20 +1,27 @@
 import { afterNextRender, Component, DestroyRef, inject, viewChild, ViewChild, } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from "./header/header.component";
-import { LoaderComponent } from "./loader/loader.component";
 import { FormControl, FormGroup, FormsModule, NgForm, Validators, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime } from 'rxjs';
 import { json } from 'stream/consumers';
 import { FormInputTypesComponent } from "./form-input-types/form-input-types.component";
+import { LoaderComponent } from "./01_Shared-Folder/loader/loader.component";
+import { LoaderService } from './01_Shared-Folder/Services/loader.service';
+import { ToasterComponent } from "./01_Shared-Folder/toaster/toaster.component";
+import { ConfirmationDialogComponent } from "./01_Shared-Folder/confirmation-dialog/confirmation-dialog.component";
+import { ConfirmationDialogService } from './01_Shared-Folder/Services/confirmation-dialog.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, LoaderComponent, FormsModule, ReactiveFormsModule, FormInputTypesComponent],
+  imports: [RouterOutlet, HeaderComponent, FormsModule, ReactiveFormsModule, FormInputTypesComponent, LoaderComponent, ToasterComponent, ConfirmationDialogComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.less'
 })
 export class AppComponent {
+  loaderService = inject(LoaderService)
+  router = inject(Router)
+  readonly confirmDialogService = inject(ConfirmationDialogService)
   title = 'angular-tour-of-heroes';
   // ever after refreshing we want to same some info so 
   formDetails = viewChild.required<NgForm>('myForm')
@@ -45,6 +52,19 @@ export class AppComponent {
 
 
     })
+
+    this.router.events.subscribe(x=>{
+      if (x instanceof NavigationStart) {
+        this.loaderService.showLoader()
+      }
+      if (x instanceof NavigationEnd || NavigationCancel || NavigationError) {
+        setTimeout(() => {
+        this.loaderService.hideLoader()
+          
+        }, 1000);
+      }
+    })
+    
 
   }
 

@@ -1,0 +1,20 @@
+.toaster {
+    position: absolute;
+    top: 20%;
+    right: 0;
+    opacity: 0;
+    z-index: 99999;
+
+    &.active {
+        transition: 0.25s all;
+        right: 20px;
+        opacity: 1;
+        z-index: -1;
+    }
+
+    &__inner {
+        padding: 12px;
+        border: 1px solid black;
+        border-radius: 10px;
+    }
+}

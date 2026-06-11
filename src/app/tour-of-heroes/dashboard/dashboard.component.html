@@ -1,0 +1,19 @@
+<div class="dashboard">
+    <div class="dashboard__inner">
+        <h1 class="dashboard__heading">Top Of Heroes</h1>
+        <ul class="dashboard__list">
+            @for (hero of herolist().slice(0,4); track $index) {
+            <li class="dashboard__item">
+                <a [routerLink]="hero.id">
+                    <button>
+                        <span> {{hero.name}} </span>
+                    </button>
+                </a>
+            </li>
+            }
+
+        </ul>
+        <h1 class="dashboard__heading">Favourite Heroes</h1>
+
+    </div>
+</div>

@@ -1,0 +1,39 @@
+<!-- @if (controls()?.touched && controls()?.invalid) {
+@if (controls()?.hasError('required')) {
+<div class="validation-msgs">
+    <p>This field is required</p>
+</div>
+}
+@if (controls()?.hasError('pattern')) {
+<div class="validation-msgs">
+    <p>Please enter valid text / number!</p>
+</div>
+}
+@if (controls()?.hasError('minlength')) {
+<div class="validation-msgs">
+    <p>Invalid contact number</p>
+</div>
+}
+
+@if (controls()?.hasError('leadingSpace')) {
+<div class="validation-msgs">
+    <p>It Cannot Start With Space</p>
+</div>
+}
+
+@if (controls()?.hasError('firstZero')) {
+<div class="validation-msgs">
+    <p>Contact Number Should Not Start With Zero</p>
+</div>
+}
+
+
+} -->
+
+
+@if (controls()?.touched && controls()?.invalid) {
+    <p> {{errorMsg}} </p>
+}
+
+
+

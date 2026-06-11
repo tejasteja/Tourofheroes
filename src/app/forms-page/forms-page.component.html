@@ -1,0 +1,15 @@
+<div class="forms-page">
+    <div class="forms-page-inner">
+        <h1>This Page Contains Different Form Pages And Its Validations</h1>
+    </div>
+
+    <ul class="forms-list">
+        @for (item of formsPagePath; track $index) {
+            <li class="forms-item">
+                <a [routerLink]="item.path"> {{item.title}} </a>
+            </li>
+        }
+    </ul>
+</div>
+
+<router-outlet/>

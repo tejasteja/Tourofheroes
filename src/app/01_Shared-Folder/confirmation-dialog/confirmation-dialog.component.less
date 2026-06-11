@@ -1,0 +1,51 @@
+.backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(256, 256, 256, 0.7);
+}
+
+.confirmation-cancel {
+    z-index: 1;
+    position: absolute;
+    top: 3%;
+    right: 3%;
+    background: unset;
+    border: 0;
+    cursor: pointer;
+
+    .material-symbols-outlined {
+        font-size: 43px;
+    }
+}
+
+.confirmation-dialog {
+    z-index: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    &__inner {
+        padding: 24px;
+        border-radius: 12px;
+        background: white;
+        box-shadow: 2px 1px 20px 1px black;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+    }
+
+    &__footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+    }
+}

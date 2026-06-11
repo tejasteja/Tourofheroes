@@ -1,0 +1,54 @@
+.details {
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        align-items: flex-start;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+
+        .edit {
+            cursor: pointer;
+            transition: 0.25s all;
+
+            &:hover {
+                color: red;
+            }
+        }
+    }
+
+
+
+    &__edit {
+        &-heading {
+            margin-bottom: 24px;
+        }
+
+        &-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        input[type=submit] {
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        input[type=text] {
+            padding: 8px;
+            border: 1px solid black;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+    }
+
+    &__back {
+        margin: 0;
+    }
+}

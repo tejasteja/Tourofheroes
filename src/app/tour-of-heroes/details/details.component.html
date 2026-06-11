@@ -1,0 +1,26 @@
+<div class="details">
+    <div class="details__inner">
+        <h1>Hero Details</h1>
+        <div class="details__header">
+            <h2> {{heroDetails()?.name | uppercase}} </h2>
+            <span class="material-symbols-outlined edit" (click)="isEdit.set(true)">edit</span>
+            <span class="material-symbols-outlined" style="color: red;cursor: pointer;"
+                (click)="confirmDialogService.showConfirmationDialog.set(true)">delete</span>
+        </div>
+        @if (isEdit()) {
+        <div class="details__edit">
+            <h3 class="details__edit-heading">Please Edit Here :</h3>
+            <form class="details__edit-form" action="" [formGroup]="heroData" (ngSubmit)="saveDetails()">
+                <input type="text" formControlName="heroName">
+                <input type="submit" value="Save">
+            </form>
+        </div>
+        }
+        <button (click)="getBack()" class="details__back">Back</button>
+    </div>
+</div>
+
+@if (confirmDialogService.showConfirmationDialog()) {
+
+<confirmation-dialog (confirmAction)="deleteUser($event)" />
+}

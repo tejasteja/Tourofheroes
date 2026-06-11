@@ -1,0 +1,19 @@
+<!-- <p>heroes works!</p> -->
+
+<div class="heroes">
+    <div class="heroes__inner">
+        <h1>List Of Heroes</h1>
+        <ul class="heroes__list">
+            @for (heroesList of heroList(); track $index) {
+            <li class="heroes__item">
+                <a [routerLink]="heroesList.id">
+                    <button type="button">
+                        <span class="badge"> {{heroesList.id}} </span>
+                        <span class="name"> {{heroesList.name}} </span>
+                    </button>
+                </a>
+            </li>
+            }
+        </ul>
+    </div>
+</div>
