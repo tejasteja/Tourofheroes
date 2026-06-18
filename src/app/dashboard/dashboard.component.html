@@ -1,10 +1,19 @@
-<p>dashboard works!</p>
-<button (click)="addHero.set(true)">Add Hero</button>
-
+<!-- <button (click)="addHero.set(true)">Add Hero</button>
 
 @if (addHero()) {
 <add-heros (hideDialog)="hideDialog($event)" />
-}
+} -->
+<div class="dashboard">
 
-<a routerLink="forms-page">Forms Page</a>
-<a routerLink="tour-of-heroes">Tour Of Heroes</a>
+    <h1 class="dashboard-heading" >List Of Projects</h1>
+    
+    <ul class="dashboard-list">
+        <li class="dashboard-item">
+            <a routerLink="forms-page" class="dashboard-link">Forms Page</a>
+        </li>
+        <li class="dashboard-item">
+            <a routerLink="tour-of-heroes" class="dashboard-link">Tour Of Heroes</a>
+        </li>
+    
+    </ul>
+</div>
