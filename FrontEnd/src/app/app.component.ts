@@ -10,11 +10,12 @@ import { LoaderService } from './01_Shared-Folder/Services/loader.service';
 import { ToasterComponent } from "./01_Shared-Folder/toaster/toaster.component";
 import { ConfirmationDialogComponent } from "./01_Shared-Folder/confirmation-dialog/confirmation-dialog.component";
 import { ConfirmationDialogService } from './01_Shared-Folder/Services/confirmation-dialog.service';
+import { NavigationComponent } from "./navigation/navigation.component";
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FormsModule, ReactiveFormsModule, FormInputTypesComponent, LoaderComponent, ToasterComponent, ConfirmationDialogComponent],
+  imports: [RouterOutlet, HeaderComponent, FormsModule, ReactiveFormsModule, FormInputTypesComponent, LoaderComponent, ToasterComponent, ConfirmationDialogComponent, NavigationComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.less'
 })
