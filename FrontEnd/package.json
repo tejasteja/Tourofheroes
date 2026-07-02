@@ -8,7 +8,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:angular-tour-of-heroes": "node dist/angular-tour-of-heroes/server/server.mjs"
+    "serve:ssr:angular-tour-of-heroes": "node dist/angular-tour-of-heroes/server/server.mjs",
+    "generate-api": "openapi-generator-cli generate -i https://localhost:7169/swagger/v1/swagger.json -g typescript-angular -o src/app/generated"
   },
   "private": true,
   "dependencies": {
@@ -42,6 +43,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "nswag": "^14.7.1",
     "typescript": "~5.5.2"
   }
 }

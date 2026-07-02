@@ -14,32 +14,30 @@ export class NavigationComponent {
 
   readonly location = inject(Location)
   readonly router = inject(Router)
-  theme :'light' | 'dark' = 'light' 
+  theme: 'light' | 'dark' = 'light'
+  homePage = ''
 
   /**
    *
    */
   constructor() {
-    this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe((event : any)=>{
-      console.log(event.urlAfterRedirects);
+    this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe((event: any) => {
+      // console.log(event.urlAfterRedirects);
+      this.homePage= event.urlAfterRedirects
     })
-    
+
   }
 
   getBack() {
-    // if (this.canGoBAck) {
-      // }
-      console.log(this.location);
-      
-      
-        // return this.location.back();
-    
-    
+    if (this.homePage != '/') {
+      this.location.back()
+    }
+
   }
 
-  toggle(){
-    this.theme = this.theme === 'light' ? 'dark': 'light'
-    document.documentElement.setAttribute('data-theme',this.theme)
+  toggle() {
+    this.theme = this.theme === 'light' ? 'dark' : 'light'
+    document.documentElement.setAttribute('data-theme', this.theme)
   }
 
 }

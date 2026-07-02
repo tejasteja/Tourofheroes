@@ -1,7 +1,7 @@
 <nav class="navigation">
     <div class="navigation__inner">
 
-        <button (click)="getBack()">Back</button>
+        <button (click)="getBack()" [class.disable]="homePage == '/'">Back</button>
         <h1>Navigation</h1>
         <button (click)="toggle()">Toggle</button>
     </div>

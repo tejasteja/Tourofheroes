@@ -1,0 +1,22 @@
+{
+  "runtime": "Net80",
+  "documentGenerator": {
+    "fromDocument": {
+      "url": "https://localhost:7169/swagger/v1/swagger.json"
+    }
+  },
+  "codeGenerators": {
+    "openApiToTypeScriptClient": {
+      "template": "Angular",
+      "className": "{controller}Client",
+      "httpClass": "HttpClient",
+      "rxJsVersion": 7.8,
+      "typeScriptVersion": 5.8,
+      "injectionTokenType": "InjectionToken",
+      "useSingletonProvider": true,
+      "generateClientClasses": true,
+      "generateDtoTypes": true,
+      "output": "src/app/generated/api.ts"
+    }
+  }
+}
